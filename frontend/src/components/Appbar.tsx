@@ -1,15 +1,17 @@
 import { Avatar } from "./BlogCard";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 export const AppBar = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="border-b flex justify-between px-10 py-4">
       <Link
         to={"/blogs"}
         className="flex justify-center flex-col cursor-pointer"
       >
-        Medium
+        Blog-It
       </Link>
-      <div>
+      <div className="flex items-center">
         <Link to={"/publish"}>
           <button
             type="button"
@@ -19,6 +21,16 @@ export const AppBar = () => {
           </button>
         </Link>
 
+        <button
+          type="button"
+          className="mr-4 text-sm text-slate-500 hover:underline"
+          onClick={() => {
+            localStorage.removeItem("token");
+            navigate("/signin");
+          }}
+        >
+          Sign out
+        </button>
         <Avatar size={"big"} name="User" />
       </div>
     </div>

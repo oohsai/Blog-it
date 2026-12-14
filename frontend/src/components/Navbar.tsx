@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-export default function () {
+export default function Navbar() {
   return (
     <div className="p-5 bg-slate-50">
       <div className="flex items-center justify-start">
