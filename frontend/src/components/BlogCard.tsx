@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 interface BlogCardProps {
-  id: string;
+  id: number;
   authorName: string;
   title: string;
   content: string;
@@ -17,7 +17,7 @@ export const BlogCard = ({
 }: BlogCardProps) => {
   return (
     <Link to={`/blog/${id}`}>
-      <div className="p-4 w-screen max-w-screen-md cursor-pointer">
+      <div className="p-4 w-screen max-w-screen-md break-words cursor-pointer">
         <div className="flex">
           <Avatar name={authorName} />
           <div className="font-extralight text-sm pl-2 flex justify-center flex-col">
@@ -32,7 +32,7 @@ export const BlogCard = ({
         </div>
         <div className="text-3xl font-semibold pt-2">{title}</div>
         <div className="text-lg font-semilight">
-          {content.slice(0, 100) + "..."}
+          {content.length > 100 ? content.slice(0, 100) + "..." : content}
         </div>
         <div className="text-slate-400 text-sm pt-2">{`${Math.ceil(
           content.length / 100

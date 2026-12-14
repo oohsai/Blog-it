@@ -1,58 +1,57 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
-import { BACKEND_URL } from "../config";
+import { api, errorMessage } from "../lib/api";
 
 export interface Blog {
-  content: string;
+  id: number;
   title: string;
-  id: string;
+  content: string;
+  createdAt: string;
+  authorId: number;
   author: {
-    name: string;
+    name: string | null;
   };
 }
 
-export const useBlog = ({ id }: { id: string }) => {
-  const [loading, setLoading] = useState(true);
-  const [blog, setBlog] = useState<Blog>();
+function useApi<T>(url: string) {
+  const [state, setState] = useState<{
+    url?: string;
+    data?: T;
+    error?: string;
+  }>({});
 
   useEffect(() => {
-    axios
-      .get(`${BACKEND_URL}/api/v1/blog/${id}`, {
-        headers: {
-          Authorization: localStorage.getItem("token"),
-        },
-      })
-      .then((response) => {
-        setBlog(response.data.blog);
-        setLoading(false);
-      });
-  }, [id]);
+    let ignore = false;
+    api.get<T>(url).then(
+      (response) => !ignore && setState({ url, data: response.data }),
+      (error) => !ignore && setState({ url, error: errorMessage(error) })
+    );
+    return () => {
+      ignore = true;
+    };
+  }, [url]);
 
+  const loading = state.url !== url;
   return {
     loading,
-    blog,
+    data: loading ? undefined : state.data,
+    error: loading ? undefined : state.error,
   };
+}
+
+export const useBlog = (id: string) => {
+  const { loading, data, error } = useApi<{ blog: Blog }>(`/blog/${id}`);
+  return { loading, blog: data?.blog, error };
 };
 
-export const useBlogs = () => {
-  const [loading, setLoading] = useState(true);
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-
-  useEffect(() => {
-    axios
-      .get(`${BACKEND_URL}/api/v1/blog/bulk`, {
-        headers: {
-          Authorization: localStorage.getItem("token"),
-        },
-      })
-      .then((response) => {
-        setBlogs(response.data.blogs);
-        setLoading(false); //todo false
-      });
-  }, []);
-
+export const useBlogs = (page: number) => {
+  const { loading, data, error } = useApi<{
+    blogs: Blog[];
+    totalPages: number;
+  }>(`/blog/bulk?page=${page}`);
   return {
     loading,
-    blogs,
+    blogs: data?.blogs ?? [],
+    totalPages: data?.totalPages ?? 0,
+    error,
   };
 };

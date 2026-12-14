@@ -1,8 +1,3 @@
-```
-npm install
-npm run dev
-```
+# Backend
 
-```
-npm run deploy
-```
+See the [root README](../README.md).
