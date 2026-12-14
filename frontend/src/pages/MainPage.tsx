@@ -6,10 +6,10 @@ export default function MainPage() {
       <Navbar />
       <div className="flex items-center justify-center bg-slate-200 h-screen">
         <div className="items-center justify-center p-2">
-          <div className="font-extrabold text-7xl p-4 ">
-            <div className="flex">
-              <div className="italic font-normal">Welcome to the</div> <br></br>
-              <div className="pl-3">Blog-It</div>{" "}
+          <div className="font-extrabold text-5xl md:text-7xl p-4">
+            <div className="flex flex-wrap gap-x-3">
+              <div className="italic font-normal">Welcome to the</div>
+              <div>Blog-It</div>
             </div>
           </div>
 

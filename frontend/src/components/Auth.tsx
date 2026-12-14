@@ -43,7 +43,7 @@ export const Auth = ({ type }: { type: "signup" | "signin" }) => {
           {type === "signin" ? "Signup" : "Login"}
         </Link>
       </div>
-      <form className="px-[15vh]" onSubmit={sendRequest}>
+      <form className="w-full max-w-md mx-auto px-6" onSubmit={sendRequest}>
         {type === "signup" ? (
           <LabeledInput
             label="Name"
