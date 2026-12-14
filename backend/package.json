@@ -1,5 +1,11 @@
 {
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc -p .",
+    "generate": "prisma generate --no-engine",
+    "migrate": "prisma migrate deploy",
     "dev": "wrangler dev src/index.ts",
     "deploy": "wrangler deploy --minify src/index.ts"
   },
@@ -8,11 +14,12 @@
     "@prisma/extension-accelerate": "^1.0.0",
     "@tested-demo/honoapp": "^1.0.0",
     "cors": "^2.8.5",
-    "hono": "^4.2.2"
+    "hono": "^4.13.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240403.0",
     "prisma": "^5.12.1",
+    "typescript": "^5.4",
     "wrangler": "^3.47.0"
   }
 }

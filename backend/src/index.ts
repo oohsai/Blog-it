@@ -1,22 +1,21 @@
 import { Hono } from "hono";
-import { PrismaClient } from "@prisma/client/edge";
-import { withAccelerate } from "@prisma/extension-accelerate";
-import { Bindings } from "hono/types";
-import { decode, sign, verify } from "hono/jwt";
-import { userRouter } from "./routes/user";
-import { blogRouter } from "./routes/blog";
 import { cors } from "hono/cors";
+import type { Bindings } from "./lib/env";
+import { blogRouter } from "./routes/blog";
+import { userRouter } from "./routes/user";
 
-const app = new Hono<{
-  Bindings: {
-    DATABASE_URL: string;
-    JWT_SECRET: string;
-  };
-}>();
+const app = new Hono<{ Bindings: Bindings }>();
 
 app.use("*", cors());
 
 app.route("/api/v1/user", userRouter);
 app.route("/api/v1/blog", blogRouter);
+
+app.notFound((c) => c.json({ message: "Not found" }, 404));
+
+app.onError((error, c) => {
+  console.error(error);
+  return c.json({ message: "Internal server error" }, 500);
+});
 
 export default app;

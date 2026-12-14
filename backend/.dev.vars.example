@@ -1,0 +1,3 @@
+# Prisma Accelerate URL used by the Worker.
+DATABASE_URL="prisma://accelerate.prisma-data.net/?api_key=..."
+JWT_SECRET="replace-with-a-long-random-string"
