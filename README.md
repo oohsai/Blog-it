@@ -1,6 +1,12 @@
 # Blog-It
 
-A blogging app.
+A blogging app where you can sign up, write, edit and read posts.
+
+**Live demo:** https://blog-it-ashy.vercel.app/
+
+| Home | Feed | Post |
+| --- | --- | --- |
+| ![Home page](docs/screenshots/home.png) | ![Feed](docs/screenshots/feed.png) | ![Post page](docs/screenshots/post.png) |
 
 - `frontend/`: React, Vite and Tailwind, deployed on Vercel.
 - `backend/`: Hono on Cloudflare Workers, with Prisma Accelerate and PostgreSQL.

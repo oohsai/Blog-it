@@ -18,6 +18,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ### Changed
 
+- New app icon, a better phone layout and `react-router` 7.
 - The API returns HTTP error status codes.
 - `/blog/bulk` returns 10 posts for each page, newest first.
 - Requires the database migration `add_blog_created_at`. Existing posts get the migration date.
